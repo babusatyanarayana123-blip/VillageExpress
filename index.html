@@ -35,7 +35,7 @@ button{
 }
 button:disabled{opacity:.5;cursor:not-allowed}
 
-/* ORIGINAL STARTING ANIMATION */
+/* ORIGINAL STARTING ANIMATION - UNCHANGED */
 #splash{
  position:fixed;
  inset:0;
@@ -114,40 +114,111 @@ button:disabled{opacity:.5;cursor:not-allowed}
  #splash{transition:none}
 }
 
-/* MAIN WEBSITE */
+/* WEBSITE DESIGN */
 header{
- background:var(--green);
+ background:linear-gradient(110deg,#064d2c,#087443);
  color:white;
- padding:18px 15px;
+ padding:16px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 3px 15px #0002;
 }
 .head{
- max-width:1000px;
+ max-width:1100px;
  margin:auto;
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:10px;
 }
-.logo{font-size:23px;font-weight:800}
-.tag{font-size:12px;margin-top:5px}
-.head button{background:white;color:var(--green)}
-main{max-width:1000px;margin:auto;padding:15px}
-.hero{
- background:#e0f3e5;
- padding:20px;
- border-radius:16px;
- margin-bottom:16px;
+.logo{font-size:23px;font-weight:900}
+.tag{font-size:12px;margin-top:5px;opacity:.85}
+.head button{
+ background:white;
+ color:var(--green);
+ border-radius:25px;
+ padding:11px 17px;
 }
-.hero h1{font-size:25px;margin:0 0 8px}
-.hero p{line-height:1.5;margin:0}
+main{max-width:1100px;margin:auto;padding:16px}
+
+.hero{
+ background:linear-gradient(120deg,#075832,#11965a);
+ color:white;
+ padding:25px 21px;
+ border-radius:20px;
+ margin:5px 0 18px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 8px 22px #08744320;
+}
+.hero:after{
+ content:"🛍️";
+ position:absolute;
+ right:18px;
+ bottom:5px;
+ font-size:85px;
+ opacity:.2;
+}
+.hero h1{font-size:27px;margin:0 0 10px;max-width:75%}
+.hero p{line-height:1.5;margin:0;max-width:75%;font-size:14px}
+.hero-tag{
+ display:inline-block;
+ background:#ffffff20;
+ border:1px solid #ffffff40;
+ padding:7px 11px;
+ border-radius:20px;
+ font-size:11px;
+ margin-bottom:13px;
+}
 .notice{font-size:12px;color:var(--muted);margin-top:9px}
+.hero .notice{color:#e4f5e9;position:relative;z-index:1}
+
+.benefits{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-bottom:23px;
+}
+.benefit{
+ background:white;
+ border:1px solid #e5ebe6;
+ border-radius:13px;
+ padding:12px 5px;
+ text-align:center;
+}
+.benefit-icon{font-size:23px}
+.benefit strong{display:block;font-size:11px;margin-top:5px}
+.benefit span{font-size:10px;color:var(--muted)}
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin:20px 0 12px;
+}
+h2{font-size:20px;margin:0}
+.small{font-size:12px;color:var(--muted)}
+
+.filters{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin:13px 0;
+}
 input,select,textarea{
  width:100%;
- padding:12px;
- border:1px solid #d3ded5;
- border-radius:10px;
+ padding:13px;
+ border:1px solid #dce5dd;
+ border-radius:11px;
  background:white;
  color:var(--text);
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--green);
+ box-shadow:0 0 0 3px #08744315;
 }
 label{
  display:block;
@@ -155,19 +226,6 @@ label{
  font-size:13px;
  margin:12px 0 6px;
 }
-.filters{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px;
- margin:14px 0;
-}
-.section-title{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
-}
-h2{font-size:20px}
 .products{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -175,82 +233,109 @@ h2{font-size:20px}
 }
 .card{
  background:white;
- border:1px solid #e3eae4;
- border-radius:14px;
+ border:1px solid #e5ebe6;
+ border-radius:16px;
  overflow:hidden;
  min-width:0;
+ transition:transform .2s;
 }
+.card:active{transform:scale(.98)}
 .product-icon{
- height:105px;
+ height:125px;
  display:flex;
  align-items:center;
  justify-content:center;
- background:#eaf5ec;
- font-size:52px;
+ background:linear-gradient(145deg,#edf8ef,#dcefe1);
+ font-size:62px;
 }
-.card-body{padding:11px}
-.card h3{font-size:15px;margin:0 0 6px}
-.small{font-size:12px;color:var(--muted)}
-.price{font-weight:800;color:var(--green);margin:9px 0}
-.add{width:100%;padding:10px}
+.card-body{padding:12px}
+.card h3{font-size:14px;margin:0 0 7px}
+.price{
+ font-size:17px;
+ font-weight:900;
+ color:var(--green);
+ margin:10px 0;
+}
+.add{
+ width:100%;
+ padding:11px 5px;
+ border-radius:10px;
+ font-size:12px;
+}
 .panel{
  background:white;
- border:1px solid #e0e8e1;
- border-radius:14px;
- padding:15px;
- margin-top:18px;
+ border:1px solid #e5ebe6;
+ border-radius:17px;
+ padding:16px;
+ margin-top:20px;
+ box-shadow:0 3px 12px #00000005;
 }
 .cart-line{
  display:grid;
  grid-template-columns:1fr auto;
  gap:10px;
- padding:12px 0;
+ padding:13px 0;
  border-bottom:1px solid #edf0ed;
 }
-.qty{display:flex;align-items:center;gap:8px;margin-top:7px}
-.qty button{padding:5px 10px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty button{padding:5px 12px}
 .total-line{
  display:flex;
  justify-content:space-between;
  gap:10px;
- padding:7px 0;
+ padding:8px 0;
 }
 .grand{
  font-size:19px;
  font-weight:bold;
  border-top:1px solid #ddd;
- margin-top:7px;
- padding-top:12px;
+ margin-top:8px;
+ padding-top:13px;
 }
-.primary{width:100%;margin-top:12px}
+.primary{width:100%;margin-top:13px}
 .secondary{background:#e5f2e8;color:var(--dark)}
 .hidden{display:none!important}
 .status{
- padding:10px;
- border-radius:9px;
+ padding:12px;
+ border-radius:10px;
  background:#fff3d7;
  font-size:13px;
  line-height:1.5;
  margin-top:10px;
  overflow-wrap:anywhere;
 }
+.info-banner{
+ background:#e7f5eb;
+ border-radius:13px;
+ padding:15px;
+ margin-top:15px;
+ font-size:13px;
+ line-height:1.6;
+}
 footer{
+ background:#073e26;
+ color:#d8eee0;
  text-align:center;
- padding:24px 10px;
- color:var(--muted);
+ padding:25px 12px;
+ margin-top:25px;
  font-size:12px;
 }
+footer strong{font-size:17px;display:block;margin-bottom:7px}
 hr{border:0;border-top:1px solid #e1e8e2;margin:15px 0}
+
 @media(min-width:650px){
  .products{grid-template-columns:repeat(4,minmax(0,1fr))}
  .filters{grid-template-columns:2fr 1fr 1fr}
- .product-icon{height:130px}
+ .product-icon{height:150px}
+ .hero{padding:38px}
+ .hero h1{font-size:34px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- ORIGINAL STARTING ANIMATION -->
 <div id="splash">
  <div class="splash-circle"></div>
  <div class="splash-content">
@@ -281,29 +366,56 @@ hr{border:0;border-top:1px solid #e1e8e2;margin:15px 0}
 <main>
 
 <section class="hero">
- <h1>Shop local, delivered locally!</h1>
- <p>Order everyday essentials from your phone and support your local shops.</p>
+ <div class="hero-tag">📍 SERVING YOUR LOCAL VILLAGES</div>
+ <h1>Your Local Shopping, Delivered to Your Door!</h1>
+ <p>Fresh groceries, fruits, vegetables and daily essentials from your nearby shops.</p>
  <div class="notice">
-  Product prices and availability are subject to shop confirmation.
+  Shop local. Save time. Support local businesses.
+ </div>
+</section>
+
+<section class="benefits">
+ <div class="benefit">
+  <div class="benefit-icon">🛒</div>
+  <strong>Easy Shopping</strong>
+  <span>Order from home</span>
+ </div>
+ <div class="benefit">
+  <div class="benefit-icon">🚚</div>
+  <strong>Local Delivery</strong>
+  <span>Village service</span>
+ </div>
+ <div class="benefit">
+  <div class="benefit-icon">🏪</div>
+  <strong>Shop Local</strong>
+  <span>Support shops</span>
  </div>
 </section>
 
 <section>
  <div class="section-title">
-  <h2>Our Products</h2>
+  <h2>Explore Products 🛍️</h2>
   <span class="small" id="productCount"></span>
  </div>
 
  <div class="filters">
-  <input id="search" placeholder="Search products..." oninput="renderProducts()">
+  <input id="search" placeholder="🔍 Search products..." oninput="renderProducts()">
 
   <select id="category" onchange="renderProducts()">
    <option value="All">All categories</option>
    <option>Groceries</option>
+   <option>Oils</option>
    <option>Fruits</option>
    <option>Vegetables</option>
    <option>Dairy</option>
+   <option>Spices</option>
+   <option>Snacks</option>
+   <option>Bakery</option>
+   <option>Beverages</option>
+   <option>Personal Care</option>
    <option>Household</option>
+   <option>Baby Care</option>
+   <option>Pooja Items</option>
   </select>
 
   <select id="sort" onchange="renderProducts()">
@@ -328,9 +440,10 @@ hr{border:0;border-top:1px solid #e1e8e2;margin:15px 0}
 
  <hr>
 
- <h2>Delivery Details</h2>
+ <h2>📦 Delivery Details</h2>
 
  <form id="checkoutForm">
+
   <label for="customer">Full name *</label>
   <input id="customer" required maxlength="80"
    autocomplete="name" placeholder="Enter your name">
@@ -383,17 +496,19 @@ hr{border:0;border-top:1px solid #e1e8e2;margin:15px 0}
   Service villages: Seethanagaram, Lankuru, Kondepudi,
   Raghudevapuram and Vangalapudi.
  </p>
- <p class="small">
-  Demo delivery fee: ₹20 per order.
-  Confirm the actual fee before accepting an order.
- </p>
+ <div class="info-banner">
+  🚚 Demo delivery fee: ₹20 per order.<br>
+  Confirm the actual delivery fee and product availability with the shop.
+ </div>
 </section>
 
 </main>
 
 <footer>
- © <span id="year"></span>
- VillageExpress · Supporting local businesses
+ <strong>🚚 VillageExpress</strong>
+ Your village. Your shops. At your doorstep.
+ <p>© <span id="year"></span> VillageExpress</p>
+ Supporting local businesses ❤️
 </footer>
 
 <!-- FIREBASE -->
@@ -404,15 +519,11 @@ hr{border:0;border-top:1px solid #e1e8e2;margin:15px 0}
 "use strict";
 
 /* CONFIGURATION */
-
-// WhatsApp Business number
 const WHATSAPP_NUMBER = "919490472954";
-
 const DELIVERY_FEE = 20;
 const CART_KEY = "villageexpress_cart_v1";
 
-/* FIREBASE CONFIGURATION */
-
+/* FIREBASE */
 const firebaseConfig = {
  apiKey: "AIzaSyCaMdSGgkt2AsW0PISMVroAwKv7iF4g9aM",
  authDomain: "villageexpress-55293.firebaseapp.com",
@@ -425,63 +536,115 @@ const firebaseConfig = {
 
 let db = null;
 
-try {
+try{
  if(!firebase.apps.length){
   firebase.initializeApp(firebaseConfig);
  }
- db = firebase.firestore();
- console.log("VillageExpress Firebase initialized.");
-} catch(error) {
+ db=firebase.firestore();
+ console.log("Firebase initialized");
+}catch(error){
  console.error("Firebase initialization error:",error);
 }
 
-/* PRODUCTS */
-
+/* COMPLETE PRODUCT CATALOGUE */
 const PRODUCTS = [
- {id:1,name:"Rice (1 kg)",category:"Groceries",price:60,icon:"🍚"},
- {id:2,name:"Toor Dal (1 kg)",category:"Groceries",price:140,icon:"🫘"},
- {id:3,name:"Sugar (1 kg)",category:"Groceries",price:48,icon:"🧂"},
- {id:4,name:"Cooking Oil (1 L)",category:"Groceries",price:145,icon:"🫗"},
- {id:5,name:"Wheat Flour (1 kg)",category:"Groceries",price:45,icon:"🌾"},
- {id:6,name:"Milk (500 ml)",category:"Dairy",price:30,icon:"🥛"},
- {id:7,name:"Curd (500 g)",category:"Dairy",price:35,icon:"🥣"},
- {id:8,name:"Banana (1 dozen)",category:"Fruits",price:60,icon:"🍌"},
- {id:9,name:"Apples (1 kg)",category:"Fruits",price:160,icon:"🍎"},
- {id:10,name:"Tomatoes (1 kg)",category:"Vegetables",price:35,icon:"🍅"},
- {id:11,name:"Potatoes (1 kg)",category:"Vegetables",price:40,icon:"🥔"},
- {id:12,name:"Onions (1 kg)",category:"Vegetables",price:45,icon:"🧅"},
- {id:13,name:"Bath Soap",category:"Household",price:35,icon:"🧼"},
- {id:14,name:"Washing Powder (500 g)",category:"Household",price:55,icon:"🧺"}
+{id:1,name:"Rice (1 kg)",category:"Groceries",price:60,icon:"🍚"},
+{id:2,name:"Rice (5 kg)",category:"Groceries",price:290,icon:"🍚"},
+{id:3,name:"Rice (25 kg)",category:"Groceries",price:1400,icon:"🍚"},
+{id:4,name:"Basmati Rice (1 kg)",category:"Groceries",price:110,icon:"🍚"},
+{id:5,name:"Toor Dal (1 kg)",category:"Groceries",price:140,icon:"🫘"},
+{id:6,name:"Moong Dal (1 kg)",category:"Groceries",price:120,icon:"🫘"},
+{id:7,name:"Urad Dal (1 kg)",category:"Groceries",price:130,icon:"🫘"},
+{id:8,name:"Chana Dal (1 kg)",category:"Groceries",price:85,icon:"🫘"},
+{id:9,name:"Masoor Dal (1 kg)",category:"Groceries",price:100,icon:"🫘"},
+{id:10,name:"Sugar (1 kg)",category:"Groceries",price:48,icon:"🧂"},
+{id:11,name:"Jaggery (1 kg)",category:"Groceries",price:65,icon:"🍯"},
+{id:12,name:"Salt (1 kg)",category:"Groceries",price:25,icon:"🧂"},
+{id:13,name:"Wheat Flour (1 kg)",category:"Groceries",price:45,icon:"🌾"},
+{id:14,name:"Maida (1 kg)",category:"Groceries",price:50,icon:"🌾"},
+{id:15,name:"Rava (1 kg)",category:"Groceries",price:55,icon:"🌾"},
+{id:16,name:"Poha (1 kg)",category:"Groceries",price:60,icon:"🌾"},
+{id:17,name:"Besan (1 kg)",category:"Groceries",price:90,icon:"🌾"},
+{id:18,name:"Cooking Oil (1 L)",category:"Oils",price:145,icon:"🫗"},
+{id:19,name:"Sunflower Oil (1 L)",category:"Oils",price:150,icon:"🫗"},
+{id:20,name:"Groundnut Oil (1 L)",category:"Oils",price:190,icon:"🫗"},
+{id:21,name:"Ghee (500 ml)",category:"Dairy",price:300,icon:"🧈"},
+{id:22,name:"Milk (500 ml)",category:"Dairy",price:30,icon:"🥛"},
+{id:23,name:"Milk (1 L)",category:"Dairy",price:60,icon:"🥛"},
+{id:24,name:"Curd (500 g)",category:"Dairy",price:35,icon:"🥣"},
+{id:25,name:"Curd (1 kg)",category:"Dairy",price:65,icon:"🥣"},
+{id:26,name:"Butter (100 g)",category:"Dairy",price:60,icon:"🧈"},
+{id:27,name:"Paneer (200 g)",category:"Dairy",price:90,icon:"🧀"},
+{id:28,name:"Cheese Slices",category:"Dairy",price:120,icon:"🧀"},
+{id:29,name:"Eggs (6 pieces)",category:"Dairy",price:45,icon:"🥚"},
+{id:30,name:"Eggs (12 pieces)",category:"Dairy",price:90,icon:"🥚"},
+{id:31,name:"Banana (1 dozen)",category:"Fruits",price:60,icon:"🍌"},
+{id:32,name:"Apples (1 kg)",category:"Fruits",price:160,icon:"🍎"},
+{id:33,name:"Oranges (1 kg)",category:"Fruits",price:100,icon:"🍊"},
+{id:34,name:"Grapes (1 kg)",category:"Fruits",price:100,icon:"🍇"},
+{id:35,name:"Papaya (1 piece)",category:"Fruits",price:50,icon:"🍈"},
+{id:36,name:"Mangoes (1 kg)",category:"Fruits",price:100,icon:"🥭"},
+{id:37,name:"Watermelon (1 piece)",category:"Fruits",price:70,icon:"🍉"},
+{id:38,name:"Pomegranate (1 kg)",category:"Fruits",price:180,icon:"🍎"},
+{id:39,name:"Tomatoes (1 kg)",category:"Vegetables",price:35,icon:"🍅"},
+{id:40,name:"Potatoes (1 kg)",category:"Vegetables",price:40,icon:"🥔"},
+{id:41,name:"Onions (1 kg)",category:"Vegetables",price:45,icon:"🧅"},
+{id:42,name:"Green Chillies (250 g)",category:"Vegetables",price:20,icon:"🌶️"},
+{id:43,name:"Brinjal (1 kg)",category:"Vegetables",price:40,icon:"🍆"},
+{id:44,name:"Carrot (1 kg)",category:"Vegetables",price:60,icon:"🥕"},
+{id:45,name:"Cabbage (1 piece)",category:"Vegetables",price:35,icon:"🥬"},
+{id:46,name:"Cauliflower (1 piece)",category:"Vegetables",price:40,icon:"🥦"},
+{id:47,name:"Okra (1 kg)",category:"Vegetables",price:50,icon:"🥬"},
+{id:48,name:"Beans (1 kg)",category:"Vegetables",price:70,icon:"🫛"},
+{id:49,name:"Cucumber (1 kg)",category:"Vegetables",price:35,icon:"🥒"},
+{id:50,name:"Drumstick (250 g)",category:"Vegetables",price:30,icon:"🥬"},
+{id:51,name:"Ginger (250 g)",category:"Vegetables",price:35,icon:"🫚"},
+{id:52,name:"Garlic (250 g)",category:"Vegetables",price:40,icon:"🧄"},
+{id:53,name:"Coriander Leaves",category:"Vegetables",price:15,icon:"🌿"},
+{id:54,name:"Curry Leaves",category:"Vegetables",price:10,icon:"🌿"},
+{id:55,name:"Turmeric Powder (100 g)",category:"Spices",price:35,icon:"🟡"},
+{id:56,name:"Chilli Powder (250 g)",category:"Spices",price:75,icon:"🌶️"},
+{id:57,name:"Coriander Powder (100 g)",category:"Spices",price:35,icon:"🌿"},
+{id:58,name:"Cumin Seeds (100 g)",category:"Spices",price:45,icon:"🌿"},
+{id:59,name:"Black Pepper (100 g)",category:"Spices",price:70,icon:"⚫"},
+{id:60,name:"Garam Masala (100 g)",category:"Spices",price:65,icon:"🧂"},
+{id:61,name:"Tea Powder (250 g)",category:"Beverages",price:110,icon:"🍵"},
+{id:62,name:"Coffee Powder (100 g)",category:"Beverages",price:90,icon:"☕"},
+{id:63,name:"Biscuits",category:"Snacks",price:20,icon:"🍪"},
+{id:64,name:"Potato Chips",category:"Snacks",price:20,icon:"🍟"},
+{id:65,name:"Mixture (250 g)",category:"Snacks",price:50,icon:"🥨"},
+{id:66,name:"Chocolate",category:"Snacks",price:20,icon:"🍫"},
+{id:67,name:"Bread",category:"Bakery",price:40,icon:"🍞"},
+{id:68,name:"Cake",category:"Bakery",price:50,icon:"🍰"},
+{id:69,name:"Instant Noodles",category:"Snacks",price:15,icon:"🍜"},
+{id:70,name:"Soft Drink (750 ml)",category:"Beverages",price:40,icon:"🥤"},
+{id:71,name:"Fruit Juice",category:"Beverages",price:30,icon:"🧃"},
+{id:72,name:"Bath Soap",category:"Personal Care",price:35,icon:"🧼"},
+{id:73,name:"Shampoo Sachet",category:"Personal Care",price:2,icon:"🧴"},
+{id:74,name:"Toothpaste",category:"Personal Care",price:55,icon:"🪥"},
+{id:75,name:"Toothbrush",category:"Personal Care",price:25,icon:"🪥"},
+{id:76,name:"Hair Oil",category:"Personal Care",price:65,icon:"🧴"},
+{id:77,name:"Washing Powder (500 g)",category:"Household",price:55,icon:"🧺"},
+{id:78,name:"Dishwash Bar",category:"Household",price:20,icon:"🧽"},
+{id:79,name:"Floor Cleaner",category:"Household",price:90,icon:"🧹"},
+{id:80,name:"Toilet Cleaner",category:"Household",price:85,icon:"🧴"},
+{id:81,name:"Garbage Bags",category:"Household",price:50,icon:"🗑️"},
+{id:82,name:"Mosquito Repellent",category:"Household",price:75,icon:"🦟"},
+{id:83,name:"Diapers",category:"Baby Care",price:150,icon:"🍼"},
+{id:84,name:"Baby Wipes",category:"Baby Care",price:70,icon:"🧻"},
+{id:85,name:"Sanitary Pads",category:"Personal Care",price:45,icon:"🧴"},
+{id:86,name:"Pooja Camphor",category:"Pooja Items",price:30,icon:"🪔"},
+{id:87,name:"Agarbatti",category:"Pooja Items",price:25,icon:"🪔"},
+{id:88,name:"Matchbox",category:"Household",price:2,icon:"🔥"}
 ];
 
-let cart = readStorage(CART_KEY,{});
-let checkoutInProgress = false;
-
-/* SPLASH */
-
-function startSplash(){
- const splash=document.getElementById("splash");
-
- setTimeout(function(){
-  if(splash) splash.classList.add("hide");
-
-  setTimeout(function(){
-   if(splash) splash.remove();
-  },700);
- },2200);
-}
-
-/* STORAGE */
-
+/* CART */
 function readStorage(key,fallback){
  try{
   const value=localStorage.getItem(key);
   return value?JSON.parse(value):fallback;
- }catch(error){
-  return fallback;
- }
+ }catch(error){return fallback}
 }
-
 function saveStorage(key,value){
  try{
   localStorage.setItem(key,JSON.stringify(value));
@@ -491,34 +654,29 @@ function saveStorage(key,value){
   return false;
  }
 }
-
-/* CART */
+let cart=readStorage(CART_KEY,{});
+let checkoutInProgress=false;
 
 function money(value){
  return "₹"+Number(value).toFixed(2);
 }
-
 function cartCount(){
- return Object.values(cart).reduce(function(sum,qty){
-  return sum+(Number(qty)||0);
- },0);
+ return Object.values(cart).reduce((sum,qty)=>sum+(Number(qty)||0),0);
 }
-
 function subtotal(){
- return PRODUCTS.reduce(function(sum,p){
-  return sum+p.price*(Number(cart[p.id])||0);
- },0);
+ return PRODUCTS.reduce((sum,p)=>sum+p.price*(Number(cart[p.id])||0),0);
 }
 
+/* PRODUCTS */
 function renderProducts(){
  const query=document.getElementById("search").value.trim().toLowerCase();
  const category=document.getElementById("category").value;
  const sort=document.getElementById("sort").value;
 
- let list=PRODUCTS.filter(function(p){
-  return p.name.toLowerCase().includes(query)&&
-   (category==="All"||p.category===category);
- });
+ let list=PRODUCTS.filter(p=>
+  p.name.toLowerCase().includes(query)&&
+  (category==="All"||p.category===category)
+ );
 
  if(sort==="low")list.sort((a,b)=>a.price-b.price);
  if(sort==="high")list.sort((a,b)=>b.price-a.price);
@@ -533,21 +691,19 @@ function renderProducts(){
   return;
  }
 
- container.innerHTML=list.map(function(p){
-  return `
-   <article class="card">
-    <div class="product-icon">${p.icon}</div>
-    <div class="card-body">
-     <h3>${p.name}</h3>
-     <div class="small">${p.category}</div>
-     <div class="price">${money(p.price)}</div>
-     <button class="add" onclick="addToCart(${p.id})">
-      Add to Cart
-     </button>
-    </div>
-   </article>
-  `;
- }).join("");
+ container.innerHTML=list.map(p=>`
+  <article class="card">
+   <div class="product-icon">${p.icon}</div>
+   <div class="card-body">
+    <h3>${p.name}</h3>
+    <div class="small">${p.category}</div>
+    <div class="price">${money(p.price)}</div>
+    <button class="add" onclick="addToCart(${p.id})">
+     + Add to Cart
+    </button>
+   </div>
+  </article>
+ `).join("");
 }
 
 function addToCart(id){
@@ -558,10 +714,8 @@ function addToCart(id){
 
 function changeQty(id,delta){
  const next=(Number(cart[id])||0)+delta;
-
  if(next<=0)delete cart[id];
  else cart[id]=next;
-
  saveStorage(CART_KEY,cart);
  renderCart();
 }
@@ -569,7 +723,6 @@ function changeQty(id,delta){
 function clearCart(){
  if(!cartCount())return;
  if(!confirm("Remove all products from your cart?"))return;
-
  cart={};
  saveStorage(CART_KEY,cart);
  renderCart();
@@ -584,31 +737,26 @@ function scrollToCart(){
 function renderCart(){
  document.getElementById("cartCount").textContent=cartCount();
 
- const items=PRODUCTS.filter(function(p){
-  return Number(cart[p.id])>0;
- });
-
+ const items=PRODUCTS.filter(p=>Number(cart[p.id])>0);
  const container=document.getElementById("cartItems");
 
  if(!items.length){
-  container.innerHTML='<p class="small">Your cart is empty.</p>';
+  container.innerHTML='<p class="small">Your cart is empty. Start shopping!</p>';
  }else{
-  container.innerHTML=items.map(function(p){
-   return `
-    <div class="cart-line">
-     <div>
-      <strong>${p.icon} ${p.name}</strong>
-      <div class="small">${money(p.price)} each</div>
-      <div class="qty">
-       <button onclick="changeQty(${p.id},-1)">−</button>
-       <span>${Number(cart[p.id])}</span>
-       <button onclick="changeQty(${p.id},1)">+</button>
-      </div>
+  container.innerHTML=items.map(p=>`
+   <div class="cart-line">
+    <div>
+     <strong>${p.icon} ${p.name}</strong>
+     <div class="small">${money(p.price)} each</div>
+     <div class="qty">
+      <button onclick="changeQty(${p.id},-1)">−</button>
+      <span>${Number(cart[p.id])}</span>
+      <button onclick="changeQty(${p.id},1)">+</button>
      </div>
-     <strong>${money(p.price*Number(cart[p.id]))}</strong>
     </div>
-   `;
-  }).join("");
+    <strong>${money(p.price*Number(cart[p.id]))}</strong>
+   </div>
+  `).join("");
  }
 
  const sub=subtotal();
@@ -619,7 +767,7 @@ function renderCart(){
    <span>Subtotal</span><strong>${money(sub)}</strong>
   </div>
   <div class="total-line">
-   <span>Demo delivery fee</span><strong>${money(fee)}</strong>
+   <span>Delivery fee</span><strong>${money(fee)}</strong>
   </div>
   <div class="total-line grand">
    <span>Total</span><strong>${money(sub+fee)}</strong>
@@ -628,48 +776,39 @@ function renderCart(){
 }
 
 /* CHECKOUT */
-
 function showMessage(id,message){
  const el=document.getElementById(id);
  el.textContent=message;
  el.classList.remove("hidden");
 }
-
 function hideMessage(id){
  document.getElementById(id).classList.add("hidden");
 }
 
 document.getElementById("checkoutForm").addEventListener(
- "submit",
- async function(event){
-
+ "submit",async function(event){
   event.preventDefault();
 
   if(checkoutInProgress)return;
-
   hideMessage("checkoutMessage");
 
   if(!cartCount()){
    showMessage("checkoutMessage","Your cart is empty.");
    return;
   }
-
   if(!this.reportValidity())return;
 
   const phone=document.getElementById("phone").value.trim();
-
   if(!/^[0-9]{10}$/.test(phone)){
    showMessage("checkoutMessage","Enter a valid 10-digit mobile number.");
    return;
   }
-
   if(!db){
    showMessage("checkoutMessage","Firebase connection unavailable.");
    return;
   }
 
   const sub=subtotal();
-
   if(sub<=0){
    showMessage("checkoutMessage","Please add a valid product.");
    return;
@@ -684,15 +823,11 @@ document.getElementById("checkoutForm").addEventListener(
    address:document.getElementById("address").value.trim(),
    notes:document.getElementById("notes").value.trim(),
    payment:document.getElementById("payment").value,
-   items:PRODUCTS.filter(function(p){
-    return Number(cart[p.id])>0;
-   }).map(function(p){
-    return {
-     name:p.name,
-     price:p.price,
-     quantity:Number(cart[p.id])
-    };
-   }),
+   items:PRODUCTS.filter(p=>Number(cart[p.id])>0).map(p=>({
+    name:p.name,
+    price:p.price,
+    quantity:Number(cart[p.id])
+   })),
    subtotal:sub,
    deliveryFee:DELIVERY_FEE,
    total:sub+DELIVERY_FEE,
@@ -700,7 +835,6 @@ document.getElementById("checkoutForm").addEventListener(
   };
 
   checkoutInProgress=true;
-
   const button=document.getElementById("placeOrderButton");
   button.disabled=true;
   button.textContent="Saving your order...";
@@ -717,10 +851,10 @@ document.getElementById("checkoutForm").addEventListener(
     "Address: "+order.address,
     "",
     "ITEMS:",
-    ...order.items.map(function(item){
-     return item.name+" x "+item.quantity+
-      " = "+money(item.price*item.quantity);
-    }),
+    ...order.items.map(item=>
+     item.name+" x "+item.quantity+
+     " = "+money(item.price*item.quantity)
+    ),
     "",
     "Subtotal: "+money(order.subtotal),
     "Delivery: "+money(order.deliveryFee),
@@ -733,15 +867,7 @@ document.getElementById("checkoutForm").addEventListener(
    saveStorage(CART_KEY,cart);
    renderCart();
 
-   if(!/^[0-9]{10,15}$/.test(WHATSAPP_NUMBER)||
-      WHATSAPP_NUMBER.includes("X")){
-    showMessage("checkoutMessage",
-     "Order saved online! Configure the WhatsApp number before sending.");
-    return;
-   }
-
-   showMessage("checkoutMessage",
-    "Order saved online. Opening WhatsApp...");
+   showMessage("checkoutMessage","Order saved online. Opening WhatsApp...");
 
    window.location.href=
     "https://wa.me/"+WHATSAPP_NUMBER+
@@ -760,12 +886,22 @@ document.getElementById("checkoutForm").addEventListener(
 );
 
 /* START */
-
 document.getElementById("year").textContent=new Date().getFullYear();
 renderProducts();
 renderCart();
 startSplash();
 
+function startSplash(){
+ const splash=document.getElementById("splash");
+
+ setTimeout(function(){
+  if(splash)splash.classList.add("hide");
+
+  setTimeout(function(){
+   if(splash)splash.remove();
+  },700);
+ },2200);
+}
 </script>
 </body>
 </html>
